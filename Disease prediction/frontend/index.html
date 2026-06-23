@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MedPredict AI - Disease Prediction System</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" type="image/x-icon" href="favicon.ico">
+</head>
+<body>
+    <!-- Background Gradients -->
+    <div class="bg-glow bg-glow-1"></div>
+    <div class="bg-glow bg-glow-2"></div>
+
+    <!-- Header & Navigation -->
+    <header class="app-header">
+        <div class="header-container">
+            <div class="logo">
+                <span class="logo-icon">✦</span>
+                <span class="logo-text">MedPredict<span class="highlight">AI</span></span>
+            </div>
+            <nav class="nav-tabs">
+                <button class="nav-tab active" data-disease="heart_disease">
+                    <span class="tab-icon">❤️</span> Heart Disease
+                </button>
+                <button class="nav-tab" data-disease="diabetes">
+                    <span class="tab-icon">🩺</span> Diabetes
+                </button>
+                <button class="nav-tab" data-disease="breast_cancer">
+                    <span class="tab-icon">🎗️</span> Breast Cancer
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <main class="app-container">
+        <!-- Hero Section -->
+        <section class="hero-section">
+            <div class="badge">Advanced Clinical Analytics</div>
+            <h1 class="hero-title">Predictive Disease <span class="gradient-text">Diagnostics</span></h1>
+            <p class="hero-subtitle">
+                Harnessing the power of machine learning (SVM, Logistic Regression, Random Forest, and XGBoost) to assess clinical health risks based on patient metrics.
+            </p>
+        </section>
+
+        <!-- Main Workspace -->
+        <div class="workspace-grid">
+            
+            <!-- Left Side: Data Input Form -->
+            <section class="form-card-container">
+                <div class="card glass-card">
+                    <div class="card-header">
+                        <h2 class="card-title" id="form-title">Heart Disease Risk Form</h2>
+                        <p class="card-subtitle">Fill in the patient clinical parameters to run the diagnostic algorithms.</p>
+                    </div>
+
+                    <form id="prediction-form" autocomplete="off">
+                        
+                        <!-- Selected Algorithm Selector -->
+                        <div class="form-section algo-selection-section">
+                            <h3 class="section-title">Diagnostic Algorithm</h3>
+                            <div class="algo-grid">
+                                <label class="algo-radio-card">
+                                    <input type="radio" name="algorithm" value="rf" checked>
+                                    <div class="radio-content">
+                                        <div class="radio-title">Random Forest</div>
+                                        <div class="radio-desc">Ensemble trees classifier</div>
+                                        <span class="accuracy-badge" id="rf-acc">Acc: --%</span>
+                                    </div>
+                                </label>
+                                <label class="algo-radio-card">
+                                    <input type="radio" name="algorithm" value="xgb">
+                                    <div class="radio-content">
+                                        <div class="radio-title">XGBoost</div>
+                                        <div class="radio-desc">Extreme Gradient Boosting</div>
+                                        <span class="accuracy-badge" id="xgb-acc">Acc: --%</span>
+                                    </div>
+                                </label>
+                                <label class="algo-radio-card">
+                                    <input type="radio" name="algorithm" value="svm">
+                                    <div class="radio-content">
+                                        <div class="radio-title">Support Vector Machine</div>
+                                        <div class="radio-desc">High-dimensional classifier</div>
+                                        <span class="accuracy-badge" id="svm-acc">Acc: --%</span>
+                                    </div>
+                                </label>
+                                <label class="algo-radio-card">
+                                    <input type="radio" name="algorithm" value="lr">
+                                    <div class="radio-content">
+                                        <div class="radio-title">Logistic Regression</div>
+                                        <div class="radio-desc">Statistically optimized linear</div>
+                                        <span class="accuracy-badge" id="lr-acc">Acc: --%</span>
+                                    </div>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- DYNAMIC SECTIONS LOADED VIA JS OR CSS TOGGLES -->
+                        
+                        <!-- HEART DISEASE INPUTS -->
+                        <div class="disease-fields active" id="fields-heart_disease">
+                            <!-- Category 1: Demographics & History -->
+                            <div class="form-section">
+                                <h3 class="section-title">Demographics & Clinical History</h3>
+                                <div class="grid-2-col">
+                                    <div class="input-group">
+                                        <label for="hd-age">Age (years)</label>
+                                        <input type="number" id="hd-age" name="age" min="1" max="120" placeholder="e.g., 45" required>
+                                        <span class="input-hint">Patient age in years (1 - 120)</span>
+                                    </div>
+                                    <div class="input-group">
+                                        <label for="hd-sex">Biological Sex</label>
+                                        <select id="hd-sex" name="sex" required>
+                                            <option value="" disabled selected>Select sex</option>
+                                            <option value="1">Male</option>
+                                            <option value="0">Female</option>
+                                        </select>
+                                        <span class="input-hint">Birth sex of the patient</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Category 2: Vitals & Symptoms -->
+                            <div class="form-section">
+                                <h3 class="section-title">Vitals & Symptoms</h3>
+                                <div class="grid-2-col">
+                                    <div class="input-group">
+                                        <label for="hd-cp">Chest Pain Type</label>
+                                        <select id="hd-cp" name="cp" required>
+                                            <option value="" disabled selected>Select chest pain type</option>
+                                            <option value="1">Typical Angina</option>
+                                            <option value="2">Atypical Angina</option>
+                                            <option value="3">Non-anginal Pain</option>
+                                            <option value="4">Asymptomatic</option>
+                                        </select>
+                                        <span class="input-hint">Subjective classification of pain</span>
+                                    </div>
+                                    <div class="input-group">
+                                        <label for="hd-trestbps">Resting Blood Pressure (mmHg)</label>
+                                        <input type="number" id="hd-trestbps" name="trestbps" min="80" max="220" placeholder="e.g., 120" required>
+                                        <span class="input-hint">On admission to hospital (80 - 220)</span>
+                                    </div>
+                                    <div class="input-group">
+                                        <label for="hd-thalach">Max Heart Rate Achieved (bpm)</label>
+                                        <input type="number" id="hd-thalach" name="thalach" min="60" max="220" placeholder="e.g., 150" required>
+                                        <span class="input-hint">Maximum rate during stress test (60 - 220)</span>
+                                    </div>
+                                    <div class="input-group">
+                                        <label for="hd-exang">Exercise Induced Angina</label>
+                                        <select id="hd-exang" name="exang" required>
+                                            <option value="" disabled selected>Select option</option>
+                                            <option value="1">Yes</option>
+                                            <option value="0">No</option>
+                                        </select>
+                                        <span class="input-hint">Is chest pain triggered by exercise?</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Category 3: Lab & ECG Results -->
+                            <div class="form-section">
+                                <h3 class="section-title">ECG & Lab Results</h3>
+                                <div class="grid-3-col">
+                                    <div class="input-group span-2">
+                                        <label for="hd-chol">Serum Cholesterol (mg/dL)</label>
+                                        <input type="number" id="hd-chol" name="chol" min="100" max="600" placeholder="e.g., 200" required>
+                                        <span class="input-hint">Fasting level (100 - 600)</span>
+                                    </div>
+                                    <div class="input-group">
+                                        <label for="hd-fbs">Fasting Blood Sugar > 120 mg/dL</label>
+                                        <select id="hd-fbs" name="fbs" required>
+                                            <option value="" disabled selected>Select</option>
+                                            <option value="1">True</option>
+                                            <option value="0">False</option>
+                                        </select>
+                                        <span class="input-hint">Is fasting glucose > 120 mg/dL?</span>
+                                    </div>
+                                    <div class="input-group span-3">
+                                        <label for="hd-restecg">Resting Electrocardiographic Results</label>
+                                        <select id="hd-restecg" name="restecg" required>
+                                            <option value="" disabled selected>Select ECG status</option>
+                                            <option value="0">Normal</option>
+                                            <option value="1">ST-T Wave Abnormality (T-wave inversions/ST elevation/depression)</option>
+                                            <option value="2">Showing Left Ventricular Hypertrophy (Estes' criteria)</option>
+                                        </select>
+                                        <span class="input-hint">Resting ECG pattern analysis</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Category 4: Cardiac Stress Test Metrics -->
+                            <div class="form-section">
+                                <h3 class="section-title">Cardiac Stress Test Metrics</h3>
+                                <div class="grid-3-col">
+                                    <div class="input-group">
+                                        <label for="hd-oldpeak">ST Depression (Oldpeak)</label>
+                                        <input type="number" id="hd-oldpeak" name="oldpeak" min="0" max="10" step="0.1" placeholder="e.g., 1.5" required>
+                                        <span class="input-hint">ST depression relative to rest (0 - 10)</span>
+                                    </div>
+                                    <div class="input-group">
+                                        <label for="hd-slope">Peak Exercise ST Slope</label>
+                                        <select id="hd-slope" name="slope" required>
+                                            <option value="" disabled selected>Select slope</option>
+                                            <option value="1">Upsloping</option>
+                                            <option value="2">Flat</option>
+                                            <option value="3">Downsloping</option>
+                                        </select>
+                                        <span class="input-hint">ST segment slope during peak exercise</span>
+                                    </div>
+                                    <div class="input-group">
+                                        <label for="hd-ca">Fluoroscopy Major Vessels (0-3)</label>
+                                        <select id="hd-ca" name="ca" required>
+                                            <option value="" disabled selected>Select count</option>
+                                            <option value="0">0</option>
+                                            <option value="1">1</option>
+                                            <option value="2">2</option>
+                                            <option value="3">3</option>
+                                        </select>
+                                        <span class="input-hint">Vessels colored by fluoroscopy</span>
+                                    </div>
+                                    <div class="input-group span-3">
+                                        <label for="hd-thal">Thalassemia (Thal)</label>
+                                        <select id="hd-thal" name="thal" required>
+                                            <option value="" disabled selected>Select thalassemia condition</option>
+                                            <option value="3">Normal</option>
+                                            <option value="6">Fixed Defect (No blood flow in areas)</option>
+                                            <option value="7">Reversible Defect (Irregular flow during stress)</option>
+                                        </select>
+                                        <span class="input-hint">Genetics/Hematological perfusion profile</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- DIABETES INPUTS -->
+                        <div class="disease-fields" id="fields-diabetes">
+                            <!-- Category 1: Demographics & Profile -->
+                            <div class="form-section">
+                                <h3 class="section-title">Demographics & History</h3>
+                                <div class="grid-2-col">
+                                    <div class="input-group">
+                                        <label for="db-age">Age (years)</label>
+                                        <input type="number" id="db-age" name="Age" min="1" max="120" placeholder="e.g., 33" disabled>
+                                        <span class="input-hint">Age in years (1 - 120)</span>
+                                    </div>
+                                    <div class="input-group">
+                                        <label for="db-pregnancies">Pregnancies</label>
+                                        <input type="number" id="db-pregnancies" name="Pregnancies" min="0" max="20" placeholder="e.g., 2" disabled>
+                                        <span class="input-hint">Number of times pregnant (0 - 20)</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Category 2: Physical Vitals -->
+                            <div class="form-section">
+                                <h3 class="section-title">Vitals</h3>
+                                <div class="grid-2-col">
+                                    <div class="input-group">
+                                        <label for="db-bp">Diastolic Blood Pressure (mmHg)</label>
+                                        <input type="number" id="db-bp" name="BloodPressure" min="30" max="150" placeholder="e.g., 70" disabled>
+                                        <span class="input-hint">Resting diastolic pressure (30 - 150)</span>
+                                    </div>
+                                    <div class="input-group">
+                                        <label for="db-bmi">Body Mass Index (BMI)</label>
+                                        <input type="number" id="db-bmi" name="BMI" min="10" max="80" step="0.1" placeholder="e.g., 28.4" disabled>
+                                        <span class="input-hint">Weight in kg / (height in m)² (10 - 80)</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Category 3: Lab & Diagnostics -->
+                            <div class="form-section">
+                                <h3 class="section-title">Lab & Diagnostic Test Results</h3>
+                                <div class="grid-2-col">
+                                    <div class="input-group">
+                                        <label for="db-glucose">Plasma Glucose Concentration</label>
+                                        <input type="number" id="db-glucose" name="Glucose" min="40" max="250" placeholder="e.g., 110" disabled>
+                                        <span class="input-hint">2 hours in an oral glucose tolerance test (40 - 250)</span>
+                                    </div>
+                                    <div class="input-group">
+                                        <label for="db-insulin">2-Hour Serum Insulin (mu U/mL)</label>
+                                        <input type="number" id="db-insulin" name="Insulin" min="0" max="900" placeholder="e.g., 85" disabled>
+                                        <span class="input-hint">Serum insulin concentration (0 - 900)</span>
+                                    </div>
+                                    <div class="input-group">
+                                        <label for="db-skin">Triceps Skin Fold Thickness (mm)</label>
+                                        <input type="number" id="db-skin" name="SkinThickness" min="5" max="100" placeholder="e.g., 20" disabled>
+                                        <span class="input-hint">Skin fold size for body fat evaluation (5 - 100)</span>
+                                    </div>
+                                    <div class="input-group">
+                                        <label for="db-dpf">Diabetes Pedigree Function</label>
+                                        <input type="number" id="db-dpf" name="DiabetesPedigreeFunction" min="0.05" max="3.0" step="0.001" placeholder="e.g., 0.471" disabled>
+                                        <span class="input-hint">Score indicating family genetic history (0.05 - 3.00)</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- BREAST CANCER INPUTS -->
+                        <div class="disease-fields" id="fields-breast_cancer">
+                            <!-- Category 1: Mass Size (Vitals/Physical dimensions) -->
+                            <div class="form-section">
+                                <h3 class="section-title">Cellular Mass Shape & Size</h3>
+                                <div class="grid-3-col">
+                                    <div class="input-group">
+                                        <label for="bc-radius">Mean Radius</label>
+                                        <input type="number" id="bc-radius" name="mean_radius" min="5" max="35" step="0.01" placeholder="e.g., 14.1" disabled>
+                                        <span class="input-hint">Mean of distances from center (5 - 35)</span>
+                                    </div>
+                                    <div class="input-group">
+                                        <label for="bc-perimeter">Mean Perimeter</label>
+                                        <input type="number" id="bc-perimeter" name="mean_perimeter" min="40" max="200" step="0.1" placeholder="e.g., 92.0" disabled>
+                                        <span class="input-hint">Mean size of core tumor (40 - 200)</span>
+                                    </div>
+                                    <div class="input-group">
+                                        <label for="bc-area">Mean Area</label>
+                                        <input type="number" id="bc-area" name="mean_area" min="100" max="3000" step="0.1" placeholder="e.g., 650.0" disabled>
+                                        <span class="input-hint">Mean area of cell nucleus (100 - 3000)</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Category 2: Mass Features & Microstructure -->
+                            <div class="form-section">
+                                <h3 class="section-title">Microstructural Properties</h3>
+                                <div class="grid-3-col">
+                                    <div class="input-group">
+                                        <label for="bc-smoothness">Mean Smoothness</label>
+                                        <input type="number" id="bc-smoothness" name="mean_smoothness" min="0.01" max="0.25" step="0.0001" placeholder="e.g., 0.096" disabled>
+                                        <span class="input-hint">Local variation in radius length (0.01 - 0.25)</span>
+                                    </div>
+                                    <div class="input-group">
+                                        <label for="bc-compactness">Mean Compactness</label>
+                                        <input type="number" id="bc-compactness" name="mean_compactness" min="0.01" max="0.45" step="0.0001" placeholder="e.g., 0.104" disabled>
+                                        <span class="input-hint">Formula: perimeter² / area - 1.0 (0.01 - 0.45)</span>
+                                    </div>
+                                    <div class="input-group">
+                                        <label for="bc-symmetry">Mean Symmetry</label>
+                                        <input type="number" id="bc-symmetry" name="mean_symmetry" min="0.05" max="0.45" step="0.0001" placeholder="e.g., 0.181" disabled>
+                                        <span class="input-hint">Symmetry score of tumor core (0.05 - 0.45)</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Category 3: Lab Analysis (Imaging Metrics) -->
+                            <div class="form-section">
+                                <h3 class="section-title">Imaging & Pathology Metrics</h3>
+                                <div class="grid-2-col">
+                                    <div class="input-group">
+                                        <label for="bc-texture">Mean Texture</label>
+                                        <input type="number" id="bc-texture" name="mean_texture" min="5" max="45" step="0.01" placeholder="e.g., 19.3" disabled>
+                                        <span class="input-hint">Standard deviation of gray-scale values (5 - 45)</span>
+                                    </div>
+                                    <div class="input-group">
+                                        <label for="bc-concavity">Mean Concavity</label>
+                                        <input type="number" id="bc-concavity" name="mean_concavity" min="0.0" max="0.5" step="0.0001" placeholder="e.g., 0.088" disabled>
+                                        <span class="input-hint">Severity of concave portions of contour (0.0 - 0.5)</span>
+                                    </div>
+                                    <div class="input-group">
+                                        <label for="bc-concave-points">Mean Concave Points</label>
+                                        <input type="number" id="bc-concave-points" name="mean_concave_points" min="0.0" max="0.25" step="0.0001" placeholder="e.g., 0.049" disabled>
+                                        <span class="input-hint">Number of concave portions of contour (0.0 - 0.25)</span>
+                                    </div>
+                                    <div class="input-group">
+                                        <label for="bc-fractal">Mean Fractal Dimension</label>
+                                        <input type="number" id="bc-fractal" name="mean_fractal_dimension" min="0.01" max="0.15" step="0.0001" placeholder="e.g., 0.062" disabled>
+                                        <span class="input-hint">"Coastline approximation" - 1 (0.01 - 0.15)</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Interactive Buttons -->
+                        <div class="form-actions">
+                            <button type="button" id="clear-btn" class="btn btn-secondary">
+                                <span class="btn-icon">↺</span> Clear Form
+                            </button>
+                            <button type="submit" id="predict-btn" class="btn btn-primary">
+                                <span class="btn-icon">⚡</span> Run Diagnosis
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </section>
+
+            <!-- Right Side: Predictions / Results -->
+            <section class="results-card-container">
+                <!-- Welcome/Placeholder Card -->
+                <div class="card glass-card result-placeholder" id="result-placeholder-view">
+                    <div class="placeholder-icon">🛡️</div>
+                    <h3>Awaiting Clinical Data</h3>
+                    <p>Enter the patient metrics in the form and trigger the diagnostic calculation to see predictive modeling results.</p>
+                </div>
+
+                <!-- Loader View -->
+                <div class="card glass-card loader-view hidden" id="loader-view">
+                    <div class="pulse-loader"></div>
+                    <h3>Querying Machine Learning Engine</h3>
+                    <p id="loader-status">Evaluating features against SVM, Logistic Regression, Random Forest, and XGBoost models...</p>
+                </div>
+
+                <!-- Prediction Results View -->
+                <div class="card glass-card results-view hidden" id="results-view">
+                    <div class="card-header">
+                        <span class="result-badge" id="result-badge">Diagnostic Result</span>
+                        <h2 class="card-title">Analysis Completed</h2>
+                    </div>
+
+                    <!-- Risk Circle/Indicator -->
+                    <div class="risk-display-container">
+                        <div class="risk-circle-wrapper">
+                            <svg class="progress-ring" width="160" height="160">
+                                <circle class="progress-ring__circle-bg" stroke="#101827" stroke-width="12" fill="transparent" r="70" cx="80" cy="80" />
+                                <circle class="progress-ring__circle" stroke="var(--accent-color)" stroke-width="12" fill="transparent" r="70" cx="80" cy="80" stroke-dasharray="439.82" stroke-dashoffset="439.82" />
+                            </svg>
+                            <div class="risk-value-box">
+                                <span class="risk-percentage" id="risk-percentage">0%</span>
+                                <span class="risk-label">Probability</span>
+                            </div>
+                        </div>
+                        <div class="risk-text-info">
+                            <div class="risk-level-tag" id="risk-level-tag">Low Risk</div>
+                            <p class="risk-interpretation" id="risk-interpretation">
+                                Values are within normal ranges.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Recommendations Section -->
+                    <div class="recommendations-box">
+                        <h4>Recommendation</h4>
+                        <p id="recommendation-text">Maintain current standard checkups.</p>
+                    </div>
+
+                    <!-- Model Comparison Section -->
+                    <div class="comparison-container">
+                        <h3 class="comparison-title">Model Comparison</h3>
+                        <p class="comparison-desc">Comparison of predicted risk probability across different classifiers.</p>
+                        
+                        <div class="comparison-bars">
+                            <!-- Random Forest Bar -->
+                            <div class="bar-group">
+                                <div class="bar-labels">
+                                    <span class="bar-name">Random Forest</span>
+                                    <span class="bar-value" id="comp-val-rf">0%</span>
+                                </div>
+                                <div class="bar-track">
+                                    <div class="bar-fill fill-rf" id="comp-fill-rf" style="width: 0%"></div>
+                                </div>
+                            </div>
+                            <!-- XGBoost Bar -->
+                            <div class="bar-group">
+                                <div class="bar-labels">
+                                    <span class="bar-name">XGBoost</span>
+                                    <span class="bar-value" id="comp-val-xgb">0%</span>
+                                </div>
+                                <div class="bar-track">
+                                    <div class="bar-fill fill-xgb" id="comp-fill-xgb" style="width: 0%"></div>
+                                </div>
+                            </div>
+                            <!-- SVM Bar -->
+                            <div class="bar-group">
+                                <div class="bar-labels">
+                                    <span class="bar-name">SVM</span>
+                                    <span class="bar-value" id="comp-val-svm">0%</span>
+                                </div>
+                                <div class="bar-track">
+                                    <div class="bar-fill fill-svm" id="comp-fill-svm" style="width: 0%"></div>
+                                </div>
+                            </div>
+                            <!-- Logistic Regression Bar -->
+                            <div class="bar-group">
+                                <div class="bar-labels">
+                                    <span class="bar-name">Logistic Regression</span>
+                                    <span class="bar-value" id="comp-val-lr">0%</span>
+                                </div>
+                                <div class="bar-track">
+                                    <div class="bar-fill fill-lr" id="comp-fill-lr" style="width: 0%"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="app-footer">
+        <p>&copy; 2026 MedPredict AI. Powered by Scikit-Learn, FastAPI, and XGBoost. Developed for clinical simulation usage.</p>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>
